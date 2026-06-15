@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Builds
+frontend/dist/
+frontend/build/
+
+# Environment / secrets
+.env
+*.env
+!.env.example
+
+# Database backups
+backend/backups/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

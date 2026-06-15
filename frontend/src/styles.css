@@ -1,0 +1,207 @@
+:root {
+  --maroon: #800000;
+  --maroon-dark: #5c0000;
+  --gold: #c8a046;
+  --gold-light: #f3e6c4;
+  --cream: #fdf8ec;
+}
+
+body {
+  font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+  background: #f4f1ea;
+}
+
+.text-maroon { color: var(--maroon) !important; }
+.bg-maroon { background-color: var(--maroon) !important; }
+
+/* ---- Buttons: large & friendly for non-technical operators ---- */
+.btn-maroon {
+  background-color: var(--maroon);
+  border-color: var(--maroon);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-maroon:hover { background-color: var(--maroon-dark); color: #fff; }
+
+.btn-gold {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: #3a2a00;
+  font-weight: 600;
+}
+.btn-gold:hover { background-color: #b58c34; color: #3a2a00; }
+
+.btn-outline-maroon {
+  border: 1px solid var(--maroon);
+  color: var(--maroon);
+  font-weight: 600;
+  background: transparent;
+}
+.btn-outline-maroon:hover { background-color: var(--maroon); color: #fff; }
+
+.btn-lg-app { font-size: 1.05rem; padding: 0.6rem 1.4rem; border-radius: 10px; }
+
+/* ---- Navbar ---- */
+.app-navbar {
+  background: linear-gradient(90deg, var(--maroon), var(--maroon-dark));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.app-navbar .nav-link { color: #ffe9c7 !important; font-weight: 500; }
+.app-navbar .nav-link.active { color: #fff !important; border-bottom: 2px solid var(--gold); }
+
+/* ---- Stat cards ---- */
+.stat-card {
+  border: none;
+  border-radius: 14px;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.stat-card .stat-value { font-size: clamp(1.15rem, 4.5vw, 1.8rem); font-weight: 700; word-break: break-word; }
+.stat-card.c1 { background: linear-gradient(135deg, #800000, #a52a2a); }
+.stat-card.c2 { background: linear-gradient(135deg, #b8860b, #c8a046); }
+.stat-card.c3 { background: linear-gradient(135deg, #4b6043, #6b8e5a); }
+.stat-card.c4 { background: linear-gradient(135deg, #5d4037, #8d6e63); }
+
+.card { border-radius: 12px; }
+.section-title { color: var(--maroon); font-weight: 700; }
+
+/* ---- Pagination (maroon theme) ---- */
+.pagination .page-link { color: var(--maroon); cursor: pointer; }
+.pagination .page-link:focus { box-shadow: 0 0 0 0.2rem rgba(128, 0, 0, 0.2); }
+.pagination .page-item.active .page-link {
+  background-color: var(--maroon);
+  border-color: var(--maroon);
+  color: #fff;
+}
+
+/* =====================================================================
+   RECEIPT — matches the traditional receipt-book layout (A5)
+   ===================================================================== */
+.receipt-a5 {
+  /* Fluid on screen (fits phones/tablets), but never wider than A5. */
+  width: 100%;
+  max-width: 148mm;
+  min-height: 105mm;           /* A5 landscape half / receipt slip */
+  margin: 0 auto;
+  background: var(--cream);
+  border: 3px solid var(--maroon);
+  border-radius: 6px;
+  padding: 8mm 9mm;
+  color: var(--maroon);
+  font-family: 'Noto Sans Devanagari', serif;
+  box-sizing: border-box;
+  position: relative;
+}
+/* Banner header image */
+.receipt-a5 .r-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  border-radius: 3px;
+}
+.receipt-a5 .r-toprow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+}
+.receipt-a5 .r-jai { text-align: center; font-weight: 700; font-size: 12px; margin: 2px 0; }
+.receipt-a5 .r-motto { text-align: center; font-size: 11px; }
+.receipt-a5 .r-title {
+  text-align: center;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 2px 0 0;
+  line-height: 1.1;
+}
+.receipt-a5 .r-contact { text-align: center; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+.receipt-a5 hr { border-top: 1px solid var(--maroon); margin: 6px 0; opacity: 0.6; }
+
+.receipt-a5 .r-line {
+  display: flex;
+  align-items: flex-end;
+  margin: 7px 0;
+  font-size: 13px;
+}
+.receipt-a5 .r-label { font-weight: 600; white-space: nowrap; }
+.receipt-a5 .r-value {
+  flex: 1;
+  border-bottom: 1px dotted var(--maroon);
+  margin: 0 6px;
+  padding: 0 4px 1px;
+  min-height: 18px;
+  font-weight: 600;
+}
+.receipt-a5 .r-amount-box {
+  display: inline-block;
+  border: 1.5px solid var(--maroon);
+  padding: 3px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 4px;
+}
+.receipt-a5 .r-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 10px;
+}
+.receipt-a5 .r-sign { text-align: center; font-size: 12px; font-weight: 600; }
+.receipt-a5 .r-copy-tag {
+  position: absolute;
+  top: 6px; right: 10px;
+  font-size: 10px;
+  background: var(--maroon);
+  color: #fff;
+  padding: 1px 8px;
+  border-radius: 8px;
+}
+
+/* Two copies side by side for the duplicate option */
+.receipt-duplicate-wrap { display: flex; flex-direction: column; gap: 10mm; }
+
+/* ---- Receipt: shrink the larger text on small phones so it stays tidy ---- */
+@media (max-width: 480px) {
+  .receipt-a5 { padding: 6mm 5mm; }
+  .receipt-a5 .r-title { font-size: 19px; }
+  .receipt-a5 .r-line { font-size: 11px; margin: 6px 0; }
+  .receipt-a5 .r-value { margin: 0 4px; }
+  .receipt-a5 .r-amount-box { font-size: 13px; padding: 2px 10px; }
+}
+
+/* ---- While exporting to PDF we lock the slip to true A5 width so the ----
+   ---- downloaded file looks identical on phone, tablet and desktop.   ---- */
+.pdf-capturing .receipt-a5 {
+  width: 148mm !important;
+  max-width: 148mm !important;
+  padding: 8mm 9mm !important;
+}
+.pdf-capturing .receipt-a5 .r-title { font-size: 25px !important; }
+.pdf-capturing .receipt-a5 .r-line { font-size: 13px !important; }
+.pdf-capturing .receipt-a5 .r-amount-box { font-size: 15px !important; padding: 3px 14px !important; }
+
+/* =====================================================================
+   PRINT — only the receipt area prints, sized to A5
+   ===================================================================== */
+@media print {
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area { position: absolute; left: 0; top: 0; width: 100%; }
+  .no-print { display: none !important; }
+  @page { size: A5; margin: 8mm; }
+  /* Force true A5 dimensions on paper regardless of the on-screen size. */
+  .receipt-a5 {
+    width: 148mm !important;
+    max-width: 148mm !important;
+    padding: 8mm 9mm !important;
+    border-color: #800000;
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+  .receipt-a5 .r-title { font-size: 25px !important; }
+  .receipt-a5 .r-line { font-size: 13px !important; }
+  /* When two copies are printed, put each on its own A5 page
+     (break after the first, but not after the last → no blank page). */
+  .receipt-duplicate-wrap .receipt-a5:not(:last-child) { page-break-after: always; }
+}
