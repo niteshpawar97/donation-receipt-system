@@ -39,6 +39,9 @@ export default function Navbar() {
             <li className="nav-item"><NavLink className="nav-link" to="/new" onClick={close}>नई रसीद</NavLink></li>
             <li className="nav-item"><NavLink className="nav-link" to="/donors" onClick={close}>दानदाता</NavLink></li>
             <li className="nav-item"><NavLink className="nav-link" to="/reports" onClick={close}>रिपोर्ट</NavLink></li>
+            {user?.role === 'admin' && (
+              <li className="nav-item"><NavLink className="nav-link" to="/users" onClick={close}>उपयोगकर्ता</NavLink></li>
+            )}
           </ul>
           <span className="text-light me-3 my-2 my-lg-0">
             {user?.name} <span className="badge bg-light text-dark">{user?.role}</span>

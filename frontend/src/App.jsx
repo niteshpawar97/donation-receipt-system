@@ -8,10 +8,18 @@ import NewReceipt from './pages/NewReceipt';
 import ReceiptView from './pages/ReceiptView';
 import Reports from './pages/Reports';
 import Donors from './pages/Donors';
+import Users from './pages/Users';
 
 function Protected({ children }) {
   const { user } = useAuth();
   return user ? children : <Navigate to="/login" replace />;
+}
+
+// Admin-only routes (Operators are redirected to the dashboard).
+function AdminRoute({ children }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  return user.role === 'admin' ? children : <Navigate to="/" replace />;
 }
 
 function Shell({ children }) {
@@ -34,6 +42,7 @@ export default function App() {
           <Route path="/receipt/:id" element={<Protected><Shell><ReceiptView /></Shell></Protected>} />
           <Route path="/donors" element={<Protected><Shell><Donors /></Shell></Protected>} />
           <Route path="/reports" element={<Protected><Shell><Reports /></Shell></Protected>} />
+          <Route path="/users" element={<AdminRoute><Shell><Users /></Shell></AdminRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

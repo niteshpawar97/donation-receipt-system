@@ -189,7 +189,7 @@ Backups use `mysqldump`; set `MYSQLDUMP_PATH` in `.env` if it isn't on your PATH
 
 ## 👥 User roles
 
-- **Admin** — everything, plus create users (`/auth/users`).
-- **Operator** — create receipts, view dashboard, donors and reports.
-
-(Add a small Users-admin page later if you want UI management; the API is ready.)
+- **Admin** — everything, plus the **उपयोगकर्ता (Users)** page (`/users`) to create
+  and list operators/admins.
+- **Operator** — create receipts, view dashboard, donors and reports. The Users
+  menu and `/users` page are hidden/blocked for operators.
