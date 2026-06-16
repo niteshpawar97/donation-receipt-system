@@ -58,9 +58,7 @@ export default function Login() {
             {loading ? 'कृपया प्रतीक्षा करें...' : 'लॉगिन'}
           </button>
         </form>
-        <p className="text-muted text-center mt-3 mb-0" style={{ fontSize: '0.8rem' }}>
-          डिफ़ॉल्ट: admin / admin123
-        </p>
+       
       </div>
     </div>
   );
