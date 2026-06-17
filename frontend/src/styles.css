@@ -75,80 +75,96 @@ body {
 }
 
 /* =====================================================================
-   RECEIPT — matches the traditional receipt-book layout (A5)
+   RECEIPT — matches the traditional half-A5 receipt-book layout
    ===================================================================== */
-.receipt-a5 {
-  /* Fluid on screen (fits phones/tablets), but never wider than A5. */
+.receipt-book {
+  /* Fluid on screen (fits phones/tablets), but never wider than the receipt-book page. */
   width: 100%;
-  max-width: 148mm;
-  min-height: 105mm;           /* A5 landscape half / receipt slip */
+  max-width: 175mm;
+  min-height: 100mm;
   margin: 0 auto;
   background: var(--cream);
   border: 3px solid var(--maroon);
   border-radius: 6px;
-  padding: 8mm 9mm;
+  padding: 5mm 5mm;
   color: var(--maroon);
   font-family: 'Noto Sans Devanagari', serif;
   box-sizing: border-box;
   position: relative;
 }
 /* Banner header image */
-.receipt-a5 .r-banner {
+.receipt-book .r-banner {
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   border-radius: 3px;
 }
-.receipt-a5 .r-toprow {
+.receipt-book .r-toprow {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
   font-weight: 600;
 }
-.receipt-a5 .r-jai { text-align: center; font-weight: 700; font-size: 12px; margin: 2px 0; }
-.receipt-a5 .r-motto { text-align: center; font-size: 11px; }
-.receipt-a5 .r-title {
+.receipt-book .r-jai { text-align: center; font-weight: 700; font-size: 11px; margin: 1px 0; }
+.receipt-book .r-motto { text-align: center; font-size: 10px; }
+.receipt-book .r-title {
   text-align: center;
-  font-size: 25px;
+  font-size: 21px;
   font-weight: 700;
-  margin: 2px 0 0;
+  margin: 1px 0 0;
   line-height: 1.1;
 }
-.receipt-a5 .r-contact { text-align: center; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
-.receipt-a5 hr { border-top: 1px solid var(--maroon); margin: 6px 0; opacity: 0.6; }
+.receipt-book .r-contact { text-align: center; font-size: 10px; font-weight: 600; margin-bottom: 3px; }
+.receipt-book hr { border-top: 1px solid var(--maroon); margin: 3px 0; opacity: 0.6; }
 
-.receipt-a5 .r-line {
+.receipt-book .r-line {
   display: flex;
   align-items: flex-end;
-  margin: 7px 0;
-  font-size: 13px;
+  margin: 3px 0;
+  font-size: 11px;
 }
-.receipt-a5 .r-label { font-weight: 600; white-space: nowrap; }
-.receipt-a5 .r-value {
+.receipt-book .r-label { font-weight: 600; white-space: nowrap; }
+.receipt-book .r-value {
   flex: 1;
   border-bottom: 1px dotted var(--maroon);
   margin: 0 6px;
   padding: 0 4px 1px;
-  min-height: 18px;
+  min-height: 14px;
   font-weight: 600;
 }
-.receipt-a5 .r-amount-box {
+.receipt-book .r-amount-box {
   display: inline-block;
   border: 1.5px solid var(--maroon);
-  padding: 3px 14px;
+  padding: 2px 10px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 13px;
   border-radius: 4px;
 }
-.receipt-a5 .r-footer {
+.receipt-book .r-footer {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-top: 10px;
+  margin-top: 4px;
 }
-.receipt-a5 .r-sign { text-align: center; font-size: 12px; font-weight: 600; }
-.receipt-a5 .r-copy-tag {
+.receipt-book .r-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+}
+.receipt-book .r-sign-img {
+  display: block;
+  width: clamp(20mm, 18vw, 28mm);
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.receipt-book .r-sign-text { line-height: 1.1; }
+.receipt-book .r-copy-tag {
   position: absolute;
   top: 6px; right: 10px;
   font-size: 10px;
@@ -159,49 +175,51 @@ body {
 }
 
 /* Two copies side by side for the duplicate option */
-.receipt-duplicate-wrap { display: flex; flex-direction: column; gap: 10mm; }
+.receipt-duplicate-wrap { display: flex; flex-direction: column; gap: 6mm; }
 
 /* ---- Receipt: shrink the larger text on small phones so it stays tidy ---- */
 @media (max-width: 480px) {
-  .receipt-a5 { padding: 6mm 5mm; }
-  .receipt-a5 .r-title { font-size: 19px; }
-  .receipt-a5 .r-line { font-size: 11px; margin: 6px 0; }
-  .receipt-a5 .r-value { margin: 0 4px; }
-  .receipt-a5 .r-amount-box { font-size: 13px; padding: 2px 10px; }
+  .receipt-book { padding: 4mm 4mm; }
+  .receipt-book .r-title { font-size: 18px; }
+  .receipt-book .r-line { font-size: 10px; margin: 3px 0; }
+  .receipt-book .r-value { margin: 0 4px; }
+  .receipt-book .r-amount-box { font-size: 12px; padding: 2px 8px; }
 }
 
-/* ---- While exporting to PDF we lock the slip to true A5 width so the ----
+/* ---- While exporting to PDF we lock the slip to true receipt-book size so the ----
    ---- downloaded file looks identical on phone, tablet and desktop.   ---- */
-.pdf-capturing .receipt-a5 {
-  width: 148mm !important;
-  max-width: 148mm !important;
-  padding: 8mm 9mm !important;
+.pdf-capturing .receipt-book {
+  width: 175mm !important;
+  max-width: 175mm !important;
+  padding: 5mm 5mm !important;
 }
-.pdf-capturing .receipt-a5 .r-title { font-size: 25px !important; }
-.pdf-capturing .receipt-a5 .r-line { font-size: 13px !important; }
-.pdf-capturing .receipt-a5 .r-amount-box { font-size: 15px !important; padding: 3px 14px !important; }
+.pdf-capturing .receipt-book .r-title { font-size: 21px !important; }
+.pdf-capturing .receipt-book .r-line { font-size: 11px !important; }
+.pdf-capturing .receipt-book .r-amount-box { font-size: 13px !important; padding: 2px 10px !important; }
+.pdf-capturing .receipt-book .r-sign-img { width: 24mm !important; }
 
 /* =====================================================================
-   PRINT — only the receipt area prints, sized to A5
+   PRINT — only the receipt area prints, sized to the receipt-book page
    ===================================================================== */
 @media print {
   body * { visibility: hidden; }
   #print-area, #print-area * { visibility: visible; }
   #print-area { position: absolute; left: 0; top: 0; width: 100%; }
   .no-print { display: none !important; }
-  @page { size: A5; margin: 8mm; }
-  /* Force true A5 dimensions on paper regardless of the on-screen size. */
-  .receipt-a5 {
-    width: 148mm !important;
-    max-width: 148mm !important;
-    padding: 8mm 9mm !important;
+  @page { size: 175mm 100mm; margin: 4mm; }
+  /* Force true receipt-book dimensions on paper regardless of the on-screen size. */
+  .receipt-book {
+    width: 175mm !important;
+    max-width: 175mm !important;
+    padding: 5mm 5mm !important;
     border-color: #800000;
     box-shadow: none;
     page-break-inside: avoid;
   }
-  .receipt-a5 .r-title { font-size: 25px !important; }
-  .receipt-a5 .r-line { font-size: 13px !important; }
-  /* When two copies are printed, put each on its own A5 page
+  .receipt-book .r-title { font-size: 21px !important; }
+  .receipt-book .r-line { font-size: 11px !important; }
+  .receipt-book .r-sign-img { width: 24mm !important; }
+  /* When two copies are printed, put each on its own receipt-book page
      (break after the first, but not after the last → no blank page). */
-  .receipt-duplicate-wrap .receipt-a5:not(:last-child) { page-break-after: always; }
+  .receipt-duplicate-wrap .receipt-book:not(:last-child) { page-break-after: always; }
 }

@@ -21,18 +21,18 @@ export default function ReceiptView() {
 
   const handleDownloadPDF = async () => {
     const node = printRef.current;
-    // Lock the slip to true A5 width during capture so the PDF is identical
+    // Lock the slip to receipt-book size during capture so the PDF is identical
     // on phone, tablet and desktop (not affected by the responsive screen size).
     node.classList.add('pdf-capturing');
 
-    // Each receipt slip becomes its own A5 page -> single copy and duplicate
+    // Each receipt slip becomes its own receipt-book page -> single copy and duplicate
     // copies are always rendered at exactly the same physical size.
-    const slips = node.querySelectorAll('.receipt-a5');
+    const slips = node.querySelectorAll('.receipt-book');
 
-    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });
+    const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [135, 100] });
     const pageW = pdf.internal.pageSize.getWidth();
     const pageH = pdf.internal.pageSize.getHeight();
-    const margin = 6;
+    const margin = 4;
 
     try {
       for (let i = 0; i < slips.length; i++) {

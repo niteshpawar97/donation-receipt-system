@@ -45,7 +45,7 @@ export default function ReceiptTemplate({ data, copyLabel }) {
   const [imgFailed, setImgFailed] = useState(false);
   if (!data) return null;
   return (
-    <div className="receipt-a5">
+    <div className="receipt-book">
       {copyLabel && <span className="r-copy-tag">{copyLabel}</span>}
 
       {/* Banner header image (falls back to text if the file is missing). */}
@@ -99,7 +99,10 @@ export default function ReceiptTemplate({ data, copyLabel }) {
         <span className="r-label" style={{ fontSize: '11px' }}>
           भुगतान: {data.paymentMode}
         </span>
-        <span className="r-sign">ह. प्राप्तकर्ता<br />मय मो.नं.</span>
+        <span className="r-sign">
+          <img className="r-sign-img" src="/sign-no_bg.png" alt="हस्ताक्षर" />
+          <span className="r-sign-text">ह. प्राप्तकर्ता<br />मय मो.नं.</span>
+        </span>
       </div>
     </div>
   );
